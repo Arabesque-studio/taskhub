@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Task Hub - Arabesque Studio</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2b1446;color:#f3ecff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font-size:22px;margin:0 0 6px}p{margin:0;color:#cdb9f5}
+</style>
+</head>
+<body>
+<main><h1>Task Hub</h1><p id="msg">Membuka Task Hub…</p></main>
+<script>
+/* Kode pribadi ada di bagian setelah tanda #, jadi tidak pernah dikirim ke server GitHub. */
+var APP = 'https://script.google.com/macros/s/AKfycbzfRgNanLERzJtsHlhaFoEuPLEcljuP_9DNdd_ynxSqBfurgFF9tsnhkGJPBacL8c1C9A/exec';
+var m = location.hash.match(/k=([A-Za-z0-9]{20,64})/);
+if (m) location.replace(APP + '?k=' + m[1]);
+else document.getElementById('msg').textContent = 'Buka Task Hub lewat link pribadi yang dikirim koordinator.';
+</script>
+</body>
+</html>
