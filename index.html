@@ -5,21 +5,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1446">
 <title>Task Hub - Arabesque Studio</title>
 <style>
-:root{color-scheme:light dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2b1446;color:#f3ecff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
-h1{font-size:22px;margin:0 0 6px}p{margin:0;color:#cdb9f5}
+html,body{margin:0;height:100%;background:#2b1446;color:#f3ecff;font:16px/1.5 system-ui,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#2b1446}
+#msg{position:fixed;inset:0;z-index:2;background:#2b1446;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box;}
+#msg h1{font-size:22px;margin:0 0 6px}#msg p{margin:0;color:#cdb9f5}
+#msg a{color:#fff;pointer-events:auto}
 </style>
 </head>
 <body>
-<main><h1>Task Hub</h1><p id="msg">Membuka Task Hub…</p></main>
+<div id="msg"><div><h1>Task Hub</h1><p id="txt">Membuka Task Hub…</p></div></div>
 <script>
-/* Kode pribadi ada di bagian setelah tanda #, jadi tidak pernah dikirim ke server GitHub. */
+/* Kode pribadi ada di bagian setelah tanda #, jadi tidak pernah dikirim ke server GitHub.
+   Task Hub ditampilkan di dalam halaman ini supaya banner Google tidak muncul. */
 var APP = 'https://script.google.com/macros/s/AKfycbzfRgNanLERzJtsHlhaFoEuPLEcljuP_9DNdd_ynxSqBfurgFF9tsnhkGJPBacL8c1C9A/exec';
 var m = location.hash.match(/k=([A-Za-z0-9]{20,64})/);
-if (m) location.replace(APP + '?k=' + m[1]);
-else document.getElementById('msg').textContent = 'Buka Task Hub lewat link pribadi yang dikirim koordinator.';
+var txt = document.getElementById('txt');
+if (!m) {
+  txt.textContent = 'Buka Task Hub lewat link pribadi yang dikirim koordinator.';
+} else {
+  var url = APP + '?k=' + m[1], done = false;
+  var f = document.createElement('iframe');
+  f.id = 'app'; f.title = 'Task Hub';
+  f.allow = 'clipboard-read; clipboard-write';
+  f.onload = function () { done = true; document.getElementById('msg').style.display = 'none'; };
+  f.src = url;
+  document.body.appendChild(f);
+  /* kalau browser menolak menampilkan di dalam halaman, buka langsung */
+  setTimeout(function () { if (!done) location.replace(url); }, 20000);
+  setTimeout(function () { if (!done) txt.innerHTML = 'Masih memuat… <a href="' + url + '">Buka langsung</a>'; }, 8000);
+}
 </script>
 </body>
 </html>
